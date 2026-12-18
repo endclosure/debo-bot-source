@@ -1,0 +1,6466 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Nerve API",
+    "description": "Social data API providing structured JSON from Roblox, TikTok, and more.\n\n## Authentication\n\nPass your API key via the `x-api-key` header on every request.\n\n```\nx-api-key: your_api_key\n```\n\n## Getting a Key\n\nJoin our Discord server to request access: **[discord.gg/24JMcj4skm](https://discord.gg/24JMcj4skm)**\n\n## Rate Limits\n\n- Standard endpoints: **120 requests/min**\n- Heavy endpoints: **30 requests/min**\n\nExceeding limits returns `429 Too Many Requests` with a `Retry-After` header.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.nerve.wtf",
+      "description": "Production"
+    }
+  ],
+  "paths": {
+    "/v1/roblox/user": {
+      "get": {
+        "tags": [
+          "Roblox"
+        ],
+        "summary": "Get user profile",
+        "description": "Returns public profile data for a Roblox user including display name, description, creation date, ban status, verified badge, and follower/friend counts.",
+        "operationId": "get_user_v1_roblox_user_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 20,
+              "description": "Roblox username",
+              "title": "Username"
+            },
+            "description": "Roblox username"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/roblox/user/avatar": {
+      "get": {
+        "tags": [
+          "Roblox"
+        ],
+        "summary": "Get user avatar",
+        "description": "Returns headshot and full body avatar image URLs for a Roblox user at 420x420 resolution.",
+        "operationId": "get_avatar_v1_roblox_user_avatar_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 20,
+              "description": "Roblox username",
+              "title": "Username"
+            },
+            "description": "Roblox username"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/roblox/user/games": {
+      "get": {
+        "tags": [
+          "Roblox"
+        ],
+        "summary": "Get user's games",
+        "description": "Returns all public games created by a Roblox user including visit counts, player counts, and favourites.",
+        "operationId": "get_user_games_v1_roblox_user_games_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 20,
+              "description": "Roblox username",
+              "title": "Username"
+            },
+            "description": "Roblox username"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/roblox/user/groups": {
+      "get": {
+        "tags": [
+          "Roblox"
+        ],
+        "summary": "Get user's groups",
+        "description": "Returns all Roblox groups a user is a member of, including their role and rank within each group.",
+        "operationId": "get_user_groups_v1_roblox_user_groups_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 20,
+              "description": "Roblox username",
+              "title": "Username"
+            },
+            "description": "Roblox username"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/roblox/group": {
+      "get": {
+        "tags": [
+          "Roblox"
+        ],
+        "summary": "Get group details",
+        "description": "Returns public details for a Roblox group including owner, member count, description, and entry settings.",
+        "operationId": "get_group_v1_roblox_group_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "description": "Roblox group ID",
+              "title": "Group Id"
+            },
+            "description": "Roblox group ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/roblox/user/badges": {
+      "get": {
+        "tags": [
+          "Roblox"
+        ],
+        "summary": "Get user badges",
+        "description": "Returns all Roblox platform badges earned by a user including badge name, description, and image URL.",
+        "operationId": "get_user_badges_v1_roblox_user_badges_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 20,
+              "description": "Roblox username",
+              "title": "Username"
+            },
+            "description": "Roblox username"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/roblox/user/presence": {
+      "get": {
+        "tags": [
+          "Roblox"
+        ],
+        "summary": "Get user presence",
+        "description": "Returns the current online status of a Roblox user — offline, online, in-game, or in Studio. Includes last online time and current game if applicable.",
+        "operationId": "get_user_presence_v1_roblox_user_presence_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 20,
+              "description": "Roblox username",
+              "title": "Username"
+            },
+            "description": "Roblox username"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tiktok/profile": {
+      "get": {
+        "tags": [
+          "TikTok"
+        ],
+        "summary": "Get user profile",
+        "description": "Returns public TikTok profile data including follower count, bio, verified status, engagement rate, and top videos.",
+        "operationId": "get_profile_v1_tiktok_profile_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 24,
+              "description": "TikTok username without @",
+              "title": "Username"
+            },
+            "description": "TikTok username without @"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tiktok/posts": {
+      "get": {
+        "tags": [
+          "TikTok"
+        ],
+        "summary": "Get user's posts",
+        "description": "Returns recent public posts from a TikTok profile including view counts, likes, shares, and thumbnails.",
+        "operationId": "get_posts_v1_tiktok_posts_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 24,
+              "description": "TikTok username without @",
+              "title": "Username"
+            },
+            "description": "TikTok username without @"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tiktok/video": {
+      "get": {
+        "tags": [
+          "TikTok"
+        ],
+        "summary": "Get video details",
+        "description": "Returns detailed data for a specific TikTok video including engagement metrics, music, and hashtags.",
+        "operationId": "get_video_v1_tiktok_video_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 500,
+              "description": "Full TikTok video URL e.g. https://www.tiktok.com/@user/video/123",
+              "title": "Url"
+            },
+            "description": "Full TikTok video URL e.g. https://www.tiktok.com/@user/video/123"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tiktok/comments": {
+      "get": {
+        "tags": [
+          "TikTok"
+        ],
+        "summary": "Get video comments",
+        "description": "Returns public comments from a TikTok video including author, likes, and reply counts.",
+        "operationId": "get_comments_v1_tiktok_comments_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 500,
+              "description": "Full TikTok video URL e.g. https://www.tiktok.com/@user/video/123",
+              "title": "Url"
+            },
+            "description": "Full TikTok video URL e.g. https://www.tiktok.com/@user/video/123"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tiktok/video/transcript": {
+      "get": {
+        "tags": [
+          "TikTok"
+        ],
+        "summary": "Get video transcript",
+        "description": "Returns the spoken transcript of a TikTok video in WebVTT format with timestamps.",
+        "operationId": "get_transcript_v1_tiktok_video_transcript_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 500,
+              "description": "Full TikTok video URL",
+              "title": "Url"
+            },
+            "description": "Full TikTok video URL"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tiktok/trending": {
+      "get": {
+        "tags": [
+          "TikTok"
+        ],
+        "summary": "Get trending feed",
+        "description": "Returns the current TikTok trending feed for a given region with video details and engagement metrics.",
+        "operationId": "get_trending_v1_tiktok_trending_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2,
+              "description": "2-letter region code e.g. US, GB, JP",
+              "default": "US",
+              "title": "Region"
+            },
+            "description": "2-letter region code e.g. US, GB, JP"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instagram/profile": {
+      "get": {
+        "tags": [
+          "Instagram"
+        ],
+        "summary": "Get user profile",
+        "description": "Returns public Instagram profile data including follower count, bio, links, verified status, and post count.",
+        "operationId": "get_profile_v1_instagram_profile_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 30,
+              "description": "Instagram username without @",
+              "title": "Username"
+            },
+            "description": "Instagram username without @"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instagram/posts": {
+      "get": {
+        "tags": [
+          "Instagram"
+        ],
+        "summary": "Get user's posts",
+        "description": "Returns public posts from an Instagram profile including reels, images, and carousels with engagement metrics.",
+        "operationId": "get_posts_v1_instagram_posts_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 30,
+              "description": "Instagram username without @",
+              "title": "Username"
+            },
+            "description": "Instagram username without @"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instagram/reels": {
+      "get": {
+        "tags": [
+          "Instagram"
+        ],
+        "summary": "Get user's reels",
+        "description": "Returns public reels from an Instagram profile including view counts, likes, and video URLs.",
+        "operationId": "get_reels_v1_instagram_reels_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 30,
+              "description": "Instagram username without @",
+              "title": "Username"
+            },
+            "description": "Instagram username without @"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instagram/post": {
+      "get": {
+        "tags": [
+          "Instagram"
+        ],
+        "summary": "Get post or reel info",
+        "description": "Returns detailed data for a specific Instagram post or reel including engagement metrics, video URL, and music attribution.",
+        "operationId": "get_post_info_v1_instagram_post_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 500,
+              "description": "Full Instagram post or reel URL e.g. https://www.instagram.com/reel/ABC123/",
+              "title": "Url"
+            },
+            "description": "Full Instagram post or reel URL e.g. https://www.instagram.com/reel/ABC123/"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instagram/comments": {
+      "get": {
+        "tags": [
+          "Instagram"
+        ],
+        "summary": "Get post comments",
+        "description": "Returns public comments from an Instagram post or reel including author, likes, and reply counts. ~90% success rate.",
+        "operationId": "get_comments_v1_instagram_comments_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 500,
+              "description": "Full Instagram post or reel URL",
+              "title": "Url"
+            },
+            "description": "Full Instagram post or reel URL"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instagram/transcript": {
+      "get": {
+        "tags": [
+          "Instagram"
+        ],
+        "summary": "Get post transcript",
+        "description": "Returns the spoken transcript of an Instagram reel or video. Only works for videos under 2 minutes. May take 10-30 seconds.",
+        "operationId": "get_transcript_v1_instagram_transcript_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 500,
+              "description": "Full Instagram post or reel URL",
+              "title": "Url"
+            },
+            "description": "Full Instagram post or reel URL"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instagram/search": {
+      "get": {
+        "tags": [
+          "Instagram"
+        ],
+        "summary": "Search Instagram",
+        "description": "Searches Instagram for users, hashtags, and places matching the query.",
+        "operationId": "get_search_v1_instagram_search_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "Search query — username, hashtag, or keyword",
+              "title": "Query"
+            },
+            "description": "Search query — username, hashtag, or keyword"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instagram/reels/trending": {
+      "get": {
+        "tags": [
+          "Instagram"
+        ],
+        "summary": "Get trending reels",
+        "description": "Returns currently trending Instagram reels with engagement metrics and video URLs.",
+        "operationId": "get_trending_reels_v1_instagram_reels_trending_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/v1/twitter/profile": {
+      "get": {
+        "tags": [
+          "Twitter"
+        ],
+        "summary": "Get user profile",
+        "description": "Returns public Twitter/X profile data including follower count, bio, tweet count, and verification status.",
+        "operationId": "get_profile_v1_twitter_profile_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "handle",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50,
+              "description": "Twitter handle without @",
+              "title": "Handle"
+            },
+            "description": "Twitter handle without @"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/twitter/tweets": {
+      "get": {
+        "tags": [
+          "Twitter"
+        ],
+        "summary": "Get user tweets",
+        "description": "Returns up to 100 of a user's most popular public tweets including engagement metrics. Note: Twitter only exposes popular tweets publicly, not the latest ones.",
+        "operationId": "get_tweets_v1_twitter_tweets_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "handle",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50,
+              "description": "Twitter handle without @",
+              "title": "Handle"
+            },
+            "description": "Twitter handle without @"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/twitter/tweet": {
+      "get": {
+        "tags": [
+          "Twitter"
+        ],
+        "summary": "Get tweet details",
+        "description": "Returns detailed data for a specific tweet including engagement metrics, media, and author info.",
+        "operationId": "get_tweet_v1_twitter_tweet_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 500,
+              "description": "Full tweet URL e.g. https://x.com/user/status/123",
+              "title": "Url"
+            },
+            "description": "Full tweet URL e.g. https://x.com/user/status/123"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/twitter/tweet/transcript": {
+      "get": {
+        "tags": [
+          "Twitter"
+        ],
+        "summary": "Get tweet transcript",
+        "description": "Returns the spoken transcript of a video tweet.",
+        "operationId": "get_transcript_v1_twitter_tweet_transcript_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 500,
+              "description": "Full tweet URL",
+              "title": "Url"
+            },
+            "description": "Full tweet URL"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/reddit/subreddit": {
+      "get": {
+        "tags": [
+          "Reddit"
+        ],
+        "summary": "Get subreddit details",
+        "description": "Returns details about a subreddit including subscriber count, description, and weekly active users.",
+        "operationId": "get_subreddit_v1_reddit_subreddit_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "subreddit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50,
+              "description": "Subreddit name (case-sensitive e.g. AskReddit)",
+              "title": "Subreddit"
+            },
+            "description": "Subreddit name (case-sensitive e.g. AskReddit)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/reddit/subreddit/posts": {
+      "get": {
+        "tags": [
+          "Reddit"
+        ],
+        "summary": "Get subreddit posts",
+        "description": "Returns recent public posts from a subreddit with engagement metrics.",
+        "operationId": "get_subreddit_posts_v1_reddit_subreddit_posts_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "subreddit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50,
+              "description": "Subreddit name (case-sensitive)",
+              "title": "Subreddit"
+            },
+            "description": "Subreddit name (case-sensitive)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/reddit/post/comments": {
+      "get": {
+        "tags": [
+          "Reddit"
+        ],
+        "summary": "Get post comments",
+        "description": "Returns the post details and top-level comments including nested replies for a Reddit post.",
+        "operationId": "get_post_comments_v1_reddit_post_comments_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 500,
+              "description": "Full Reddit post URL",
+              "title": "Url"
+            },
+            "description": "Full Reddit post URL"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/reddit/post/transcript": {
+      "get": {
+        "tags": [
+          "Reddit"
+        ],
+        "summary": "Get post transcript",
+        "description": "Returns the spoken transcript of a Reddit video post.",
+        "operationId": "get_post_transcript_v1_reddit_post_transcript_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 500,
+              "description": "Full Reddit post URL",
+              "title": "Url"
+            },
+            "description": "Full Reddit post URL"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/reddit/search": {
+      "get": {
+        "tags": [
+          "Reddit"
+        ],
+        "summary": "Search Reddit",
+        "description": "Search Reddit for posts matching a query across all subreddits.",
+        "operationId": "get_search_v1_reddit_search_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Search query",
+              "title": "Query"
+            },
+            "description": "Search query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/snapchat/profile": {
+      "get": {
+        "tags": [
+          "Snapchat"
+        ],
+        "summary": "Get user profile",
+        "description": "Returns public Snapchat profile data including subscriber count, bio, and avatar.",
+        "operationId": "get_profile_v1_snapchat_profile_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "handle",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50,
+              "description": "Snapchat username",
+              "title": "Handle"
+            },
+            "description": "Snapchat username"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/snapchat/spotlight": {
+      "get": {
+        "tags": [
+          "Snapchat"
+        ],
+        "summary": "Get Spotlight video",
+        "description": "Returns details for a Snapchat Spotlight video including view count, shares, and video URL.",
+        "operationId": "get_spotlight_v1_snapchat_spotlight_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 500,
+              "description": "Full Snapchat Spotlight URL",
+              "title": "Url"
+            },
+            "description": "Full Snapchat Spotlight URL"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/twitch/profile": {
+      "get": {
+        "tags": [
+          "Twitch"
+        ],
+        "summary": "Get user profile",
+        "description": "Returns public Twitch profile data including follower count, live status, and recent broadcasts.",
+        "operationId": "get_profile_v1_twitch_profile_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "handle",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50,
+              "description": "Twitch handle",
+              "title": "Handle"
+            },
+            "description": "Twitch handle"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/twitch/videos": {
+      "get": {
+        "tags": [
+          "Twitch"
+        ],
+        "summary": "Get user videos",
+        "description": "Returns all public VODs from a Twitch channel including view counts and game categories.",
+        "operationId": "get_videos_v1_twitch_videos_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "handle",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50,
+              "description": "Twitch handle",
+              "title": "Handle"
+            },
+            "description": "Twitch handle"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/twitch/clip": {
+      "get": {
+        "tags": [
+          "Twitch"
+        ],
+        "summary": "Get clip details",
+        "description": "Returns details for a specific Twitch clip including view count, video URL, and broadcaster info.",
+        "operationId": "get_clip_v1_twitch_clip_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 500,
+              "description": "Full Twitch clip URL",
+              "title": "Url"
+            },
+            "description": "Full Twitch clip URL"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/kick/clip": {
+      "get": {
+        "tags": [
+          "Kick"
+        ],
+        "summary": "Get clip",
+        "description": "Returns details for a Kick clip including video URL, thumbnail, views, likes, category, and channel info.",
+        "operationId": "get_clip_v1_kick_clip_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 500,
+              "description": "Full Kick clip URL",
+              "title": "Url"
+            },
+            "description": "Full Kick clip URL"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/genius/search": {
+      "get": {
+        "tags": [
+          "Genius"
+        ],
+        "summary": "Search songs",
+        "description": "Search Genius for songs by title, artist, or lyrics. Returns matching song results with artist info and page view stats.",
+        "operationId": "search_songs_v1_genius_search_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Search query",
+              "title": "Query"
+            },
+            "description": "Search query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/genius/song": {
+      "get": {
+        "tags": [
+          "Genius"
+        ],
+        "summary": "Get song",
+        "description": "Returns detailed info about a Genius song. Provide either `id` or `title` (with optional `artist`).",
+        "operationId": "get_song_v1_genius_song_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Genius song ID",
+              "title": "Id"
+            },
+            "description": "Genius song ID"
+          },
+          {
+            "name": "title",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Song title",
+              "title": "Title"
+            },
+            "description": "Song title"
+          },
+          {
+            "name": "artist",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Artist name (improves title lookup accuracy)",
+              "title": "Artist"
+            },
+            "description": "Artist name (improves title lookup accuracy)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/genius/lyrics": {
+      "get": {
+        "tags": [
+          "Genius"
+        ],
+        "summary": "Get song lyrics",
+        "description": "Returns the full lyrics for a song. Provide either `id` or `title` (with optional `artist`). Lyrics are scraped from the Genius song page.",
+        "operationId": "get_lyrics_v1_genius_lyrics_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Genius song ID",
+              "title": "Id"
+            },
+            "description": "Genius song ID"
+          },
+          {
+            "name": "title",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Song title",
+              "title": "Title"
+            },
+            "description": "Song title"
+          },
+          {
+            "name": "artist",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Artist name (improves title lookup accuracy)",
+              "title": "Artist"
+            },
+            "description": "Artist name (improves title lookup accuracy)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/genius/artist": {
+      "get": {
+        "tags": [
+          "Genius"
+        ],
+        "summary": "Get artist",
+        "description": "Returns a Genius artist profile including follower count, verification status, and bio. Provide either `id` or `name`.",
+        "operationId": "get_artist_v1_genius_artist_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Genius artist ID",
+              "title": "Id"
+            },
+            "description": "Genius artist ID"
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Artist name",
+              "title": "Name"
+            },
+            "description": "Artist name"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/genius/artist/songs": {
+      "get": {
+        "tags": [
+          "Genius"
+        ],
+        "summary": "Get artist songs",
+        "description": "Returns a paginated list of songs for a Genius artist. Provide either `id` or `name`. Sort by popularity or title.",
+        "operationId": "get_artist_songs_v1_genius_artist_songs_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Genius artist ID",
+              "title": "Id"
+            },
+            "description": "Genius artist ID"
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Artist name",
+              "title": "Name"
+            },
+            "description": "Artist name"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(popularity|title)$",
+              "description": "Sort order: popularity or title",
+              "default": "popularity",
+              "title": "Sort"
+            },
+            "description": "Sort order: popularity or title"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "description": "Results per page",
+              "default": 20,
+              "title": "Per Page"
+            },
+            "description": "Results per page"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Page number",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "Page number"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/genius/synced-lyrics": {
+      "get": {
+        "tags": [
+          "Genius"
+        ],
+        "summary": "Get synced lyrics",
+        "description": "Returns timestamped (LRC) lyrics for a track via LRCLIB. Each line includes `time` in seconds and `text`. Falls back to plain lyrics if no synced version exists.",
+        "operationId": "get_synced_lyrics_v1_genius_synced_lyrics_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "track",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Track name",
+              "title": "Track"
+            },
+            "description": "Track name"
+          },
+          {
+            "name": "artist",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Artist name",
+              "title": "Artist"
+            },
+            "description": "Artist name"
+          },
+          {
+            "name": "album",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Album name (improves accuracy)",
+              "title": "Album"
+            },
+            "description": "Album name (improves accuracy)"
+          },
+          {
+            "name": "duration",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Track duration in seconds (improves accuracy)",
+              "title": "Duration"
+            },
+            "description": "Track duration in seconds (improves accuracy)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/genius/synced-lyrics/search": {
+      "get": {
+        "tags": [
+          "Genius"
+        ],
+        "summary": "Search synced lyrics",
+        "description": "Search LRCLIB for synced lyrics by track name and optional artist. Returns all matching results with timestamps.",
+        "operationId": "search_synced_v1_genius_synced_lyrics_search_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "track",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Track name",
+              "title": "Track"
+            },
+            "description": "Track name"
+          },
+          {
+            "name": "artist",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Artist name",
+              "title": "Artist"
+            },
+            "description": "Artist name"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/genius/synced-lyrics/{lrclib_id}": {
+      "get": {
+        "tags": [
+          "Genius"
+        ],
+        "summary": "Get synced lyrics by ID",
+        "description": "Returns synced lyrics for a specific LRCLIB entry by its ID.",
+        "operationId": "get_synced_lyrics_by_id_v1_genius_synced_lyrics__lrclib_id__get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "lrclib_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Lrclib Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/github/user": {
+      "get": {
+        "tags": [
+          "GitHub"
+        ],
+        "summary": "Get user profile",
+        "description": "Returns public GitHub user profile including bio, location, follower count, and public repo count.",
+        "operationId": "get_user_v1_github_user_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "GitHub username",
+              "title": "Username"
+            },
+            "description": "GitHub username"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/github/user/repositories": {
+      "get": {
+        "tags": [
+          "GitHub"
+        ],
+        "summary": "Get user repositories",
+        "description": "Returns public repositories for a GitHub user including stars, forks, language, and topics.",
+        "operationId": "get_repos_v1_github_user_repositories_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "GitHub username",
+              "title": "Username"
+            },
+            "description": "GitHub username"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/github/user/pull-requests": {
+      "get": {
+        "tags": [
+          "GitHub"
+        ],
+        "summary": "Get user pull requests",
+        "description": "Returns recent public pull requests made by a GitHub user across all repositories.",
+        "operationId": "get_pull_requests_v1_github_user_pull_requests_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "GitHub username",
+              "title": "Username"
+            },
+            "description": "GitHub username"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/github/user/activity": {
+      "get": {
+        "tags": [
+          "GitHub"
+        ],
+        "summary": "Get user activity",
+        "description": "Returns recent public contribution activity for a GitHub user including commits and repository creation.",
+        "operationId": "get_activity_v1_github_user_activity_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "GitHub username",
+              "title": "Username"
+            },
+            "description": "GitHub username"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/github/user/followers": {
+      "get": {
+        "tags": [
+          "GitHub"
+        ],
+        "summary": "Get user followers",
+        "description": "Returns the list of users following a GitHub user.",
+        "operationId": "get_followers_v1_github_user_followers_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "GitHub username",
+              "title": "Username"
+            },
+            "description": "GitHub username"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/github/user/following": {
+      "get": {
+        "tags": [
+          "GitHub"
+        ],
+        "summary": "Get user following",
+        "description": "Returns the list of users a GitHub user is following.",
+        "operationId": "get_following_v1_github_user_following_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "GitHub username",
+              "title": "Username"
+            },
+            "description": "GitHub username"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/github/user/contributions": {
+      "get": {
+        "tags": [
+          "GitHub"
+        ],
+        "summary": "Get user contributions",
+        "description": "Returns the contribution graph for a GitHub user including daily contribution counts for the year.",
+        "operationId": "get_contributions_v1_github_user_contributions_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "GitHub username",
+              "title": "Username"
+            },
+            "description": "GitHub username"
+          },
+          {
+            "name": "year",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 2005,
+              "description": "Year to fetch contributions for (defaults to current year)",
+              "title": "Year"
+            },
+            "description": "Year to fetch contributions for (defaults to current year)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/github/repository": {
+      "get": {
+        "tags": [
+          "GitHub"
+        ],
+        "summary": "Get repository",
+        "description": "Returns details for a specific GitHub repository including stars, forks, language, license, and topics.",
+        "operationId": "get_repository_v1_github_repository_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "owner",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "Repository owner username",
+              "title": "Owner"
+            },
+            "description": "Repository owner username"
+          },
+          {
+            "name": "repo",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "Repository name",
+              "title": "Repo"
+            },
+            "description": "Repository name"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/github/trending/repositories": {
+      "get": {
+        "tags": [
+          "GitHub"
+        ],
+        "summary": "Get trending repositories",
+        "description": "Returns currently trending GitHub repositories. Filter by language or time period.",
+        "operationId": "get_trending_repos_v1_github_trending_repositories_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(daily|weekly|monthly)$",
+              "description": "Time range: daily, weekly, monthly",
+              "default": "daily",
+              "title": "Since"
+            },
+            "description": "Time range: daily, weekly, monthly"
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Filter by programming language e.g. python, typescript",
+              "title": "Language"
+            },
+            "description": "Filter by programming language e.g. python, typescript"
+          },
+          {
+            "name": "spoken_language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Filter by spoken language code e.g. en, zh",
+              "title": "Spoken Language"
+            },
+            "description": "Filter by spoken language code e.g. en, zh"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/github/trending/developers": {
+      "get": {
+        "tags": [
+          "GitHub"
+        ],
+        "summary": "Get trending developers",
+        "description": "Returns currently trending GitHub developers with their most popular repository.",
+        "operationId": "get_trending_developers_v1_github_trending_developers_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(daily|weekly|monthly)$",
+              "description": "Time range: daily, weekly, monthly",
+              "default": "daily",
+              "title": "Since"
+            },
+            "description": "Time range: daily, weekly, monthly"
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Filter by programming language",
+              "title": "Language"
+            },
+            "description": "Filter by programming language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/soundcloud/artist": {
+      "get": {
+        "tags": [
+          "SoundCloud"
+        ],
+        "summary": "Get artist",
+        "description": "Returns a SoundCloud artist profile including follower count, track count, bio, avatar, and banner.",
+        "operationId": "get_artist_v1_soundcloud_artist_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "handle",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "SoundCloud handle e.g. kehlanimusic",
+              "title": "Handle"
+            },
+            "description": "SoundCloud handle e.g. kehlanimusic"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/soundcloud/artist/tracks": {
+      "get": {
+        "tags": [
+          "SoundCloud"
+        ],
+        "summary": "Get artist tracks",
+        "description": "Returns a paginated list of tracks for a SoundCloud artist. Pass the returned `cursor` to get the next page.",
+        "operationId": "get_artist_tracks_v1_soundcloud_artist_tracks_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "handle",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "SoundCloud handle",
+              "title": "Handle"
+            },
+            "description": "SoundCloud handle"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Pagination cursor from previous response",
+              "title": "Cursor"
+            },
+            "description": "Pagination cursor from previous response"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/soundcloud/track": {
+      "get": {
+        "tags": [
+          "SoundCloud"
+        ],
+        "summary": "Get track",
+        "description": "Returns detailed info for a SoundCloud track by URL including plays, likes, reposts, genre, label, and artist.",
+        "operationId": "get_track_v1_soundcloud_track_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 500,
+              "description": "SoundCloud track URL",
+              "title": "Url"
+            },
+            "description": "SoundCloud track URL"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/spotify/track": {
+      "get": {
+        "tags": [
+          "Spotify"
+        ],
+        "summary": "Get track",
+        "description": "Returns Spotify track details including duration, popularity, preview URL, ISRC, and album art. Accepts a Spotify URL or track ID.",
+        "operationId": "get_track_v1_spotify_track_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Spotify track URL or ID",
+              "title": "Url"
+            },
+            "description": "Spotify track URL or ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/spotify/album": {
+      "get": {
+        "tags": [
+          "Spotify"
+        ],
+        "summary": "Get album",
+        "description": "Returns Spotify album details including full tracklist, label, release date, and popularity. Accepts a Spotify URL or album ID.",
+        "operationId": "get_album_v1_spotify_album_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Spotify album URL or ID",
+              "title": "Url"
+            },
+            "description": "Spotify album URL or ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/spotify/artist": {
+      "get": {
+        "tags": [
+          "Spotify"
+        ],
+        "summary": "Get artist",
+        "description": "Returns Spotify artist profile including follower count, genres, popularity, and profile image. Accepts a Spotify URL or artist ID.",
+        "operationId": "get_artist_v1_spotify_artist_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Spotify artist URL or ID",
+              "title": "Url"
+            },
+            "description": "Spotify artist URL or ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/spotify/artist/albums": {
+      "get": {
+        "tags": [
+          "Spotify"
+        ],
+        "summary": "Get artist albums",
+        "description": "Returns all albums and singles released by a Spotify artist. Accepts a Spotify URL or artist ID.",
+        "operationId": "get_artist_albums_v1_spotify_artist_albums_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Spotify artist URL or ID",
+              "title": "Url"
+            },
+            "description": "Spotify artist URL or ID"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "description": "Number of albums to return",
+              "default": 20,
+              "title": "Limit"
+            },
+            "description": "Number of albums to return"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/spotify/artist/top-tracks": {
+      "get": {
+        "tags": [
+          "Spotify"
+        ],
+        "summary": "Get artist top tracks",
+        "description": "Returns an artist's top 10 tracks in a given market. Accepts a Spotify URL or artist ID.",
+        "operationId": "get_artist_top_tracks_v1_spotify_artist_top_tracks_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Spotify artist URL or ID",
+              "title": "Url"
+            },
+            "description": "Spotify artist URL or ID"
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2,
+              "description": "2-letter market code e.g. US, GB",
+              "default": "US",
+              "title": "Market"
+            },
+            "description": "2-letter market code e.g. US, GB"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/spotify/playlist": {
+      "get": {
+        "tags": [
+          "Spotify"
+        ],
+        "summary": "Get playlist",
+        "description": "Returns Spotify playlist details including all tracks, owner info, and follower count. Accepts a Spotify URL or playlist ID.",
+        "operationId": "get_playlist_v1_spotify_playlist_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Spotify playlist URL or ID",
+              "title": "Url"
+            },
+            "description": "Spotify playlist URL or ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/spotify/search": {
+      "get": {
+        "tags": [
+          "Spotify"
+        ],
+        "summary": "Search Spotify",
+        "description": "Search Spotify for tracks, artists, albums, and playlists. Returns all types by default.",
+        "operationId": "get_search_v1_spotify_search_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Search query",
+              "title": "Query"
+            },
+            "description": "Search query"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Comma-separated types: track, artist, album, playlist",
+              "default": "track,artist,album,playlist",
+              "title": "Type"
+            },
+            "description": "Comma-separated types: track, artist, album, playlist"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "description": "Results per type",
+              "default": 20,
+              "title": "Limit"
+            },
+            "description": "Results per type"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/spotify/recommendations": {
+      "get": {
+        "tags": [
+          "Spotify"
+        ],
+        "summary": "Get recommendations",
+        "description": "Returns track recommendations based on seed artists, tracks, or genres. At least one seed is required. Max 5 seeds total.",
+        "operationId": "get_recommendations_v1_spotify_recommendations_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "seed_artists",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Comma-separated Spotify artist IDs (max 5 total seeds)",
+              "title": "Seed Artists"
+            },
+            "description": "Comma-separated Spotify artist IDs (max 5 total seeds)"
+          },
+          {
+            "name": "seed_tracks",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Comma-separated Spotify track IDs (max 5 total seeds)",
+              "title": "Seed Tracks"
+            },
+            "description": "Comma-separated Spotify track IDs (max 5 total seeds)"
+          },
+          {
+            "name": "seed_genres",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Comma-separated genre names — use /spotify/genres for valid values",
+              "title": "Seed Genres"
+            },
+            "description": "Comma-separated genre names — use /spotify/genres for valid values"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Number of tracks to return",
+              "default": 20,
+              "title": "Limit"
+            },
+            "description": "Number of tracks to return"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/spotify/new-releases": {
+      "get": {
+        "tags": [
+          "Spotify"
+        ],
+        "summary": "Get new releases",
+        "description": "Returns newly released albums and singles on Spotify for a given market.",
+        "operationId": "get_new_releases_v1_spotify_new_releases_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "description": "Number of albums to return",
+              "default": 20,
+              "title": "Limit"
+            },
+            "description": "Number of albums to return"
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2,
+              "description": "2-letter country code",
+              "default": "US",
+              "title": "Country"
+            },
+            "description": "2-letter country code"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/spotify/featured-playlists": {
+      "get": {
+        "tags": [
+          "Spotify"
+        ],
+        "summary": "Get featured playlists",
+        "description": "Returns Spotify's current featured playlists for a given market.",
+        "operationId": "get_featured_playlists_v1_spotify_featured_playlists_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "description": "Number of playlists to return",
+              "default": 20,
+              "title": "Limit"
+            },
+            "description": "Number of playlists to return"
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2,
+              "description": "2-letter country code",
+              "default": "US",
+              "title": "Country"
+            },
+            "description": "2-letter country code"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/spotify/genres": {
+      "get": {
+        "tags": [
+          "Spotify"
+        ],
+        "summary": "Get available genre seeds",
+        "description": "Returns all available genre strings that can be used as seeds for the recommendations endpoint.",
+        "operationId": "get_genre_seeds_v1_spotify_genres_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/v1/screenshot": {
+      "get": {
+        "tags": [
+          "Screenshot"
+        ],
+        "summary": "Screenshot a webpage",
+        "description": "Captures a screenshot of any public webpage and returns it directly as an image file (PNG or JPEG). Supports custom viewport size, retina scale (2x/3x), full-page capture, and a delay for JS-heavy pages.",
+        "operationId": "get_screenshot_v1_screenshot_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "description": "URL of the page to screenshot",
+              "title": "Url"
+            },
+            "description": "URL of the page to screenshot"
+          },
+          {
+            "name": "width",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 3840,
+              "minimum": 320,
+              "description": "Viewport width in pixels",
+              "default": 1920,
+              "title": "Width"
+            },
+            "description": "Viewport width in pixels"
+          },
+          {
+            "name": "height",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2160,
+              "minimum": 240,
+              "description": "Viewport height in pixels",
+              "default": 1080,
+              "title": "Height"
+            },
+            "description": "Viewport height in pixels"
+          },
+          {
+            "name": "full_page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Capture the full scrollable page",
+              "default": false,
+              "title": "Full Page"
+            },
+            "description": "Capture the full scrollable page"
+          },
+          {
+            "name": "delay",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 20,
+              "minimum": 0,
+              "description": "Delay in seconds before capturing",
+              "default": 0,
+              "title": "Delay"
+            },
+            "description": "Delay in seconds before capturing"
+          },
+          {
+            "name": "scale",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 3,
+              "minimum": 1,
+              "description": "Device pixel ratio — 2.0 = retina quality",
+              "default": 2,
+              "title": "Scale"
+            },
+            "description": "Device pixel ratio — 2.0 = retina quality"
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(png|jpeg)$",
+              "description": "Image format: png or jpeg",
+              "default": "png",
+              "title": "Format"
+            },
+            "description": "Image format: png or jpeg"
+          },
+          {
+            "name": "quality",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "JPEG quality 1-100 (ignored for PNG)",
+              "default": 90,
+              "title": "Quality"
+            },
+            "description": "JPEG quality 1-100 (ignored for PNG)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Screenshot image",
+            "content": {
+              "image/png": {},
+              "image/jpeg": {}
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/screenshot/element": {
+      "get": {
+        "tags": [
+          "Screenshot"
+        ],
+        "summary": "Screenshot a specific element",
+        "description": "Captures a screenshot of a specific element on a webpage identified by a CSS selector. Returns only that element as an image — useful for scraping specific components, cards, or charts.",
+        "operationId": "get_element_screenshot_v1_screenshot_element_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "description": "URL of the page",
+              "title": "Url"
+            },
+            "description": "URL of the page"
+          },
+          {
+            "name": "selector",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "CSS selector e.g. .card, #header, nav",
+              "title": "Selector"
+            },
+            "description": "CSS selector e.g. .card, #header, nav"
+          },
+          {
+            "name": "width",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 3840,
+              "minimum": 320,
+              "description": "Viewport width in pixels",
+              "default": 1920,
+              "title": "Width"
+            },
+            "description": "Viewport width in pixels"
+          },
+          {
+            "name": "height",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2160,
+              "minimum": 240,
+              "description": "Viewport height in pixels",
+              "default": 1080,
+              "title": "Height"
+            },
+            "description": "Viewport height in pixels"
+          },
+          {
+            "name": "delay",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 20,
+              "minimum": 0,
+              "description": "Delay in seconds before capturing",
+              "default": 0,
+              "title": "Delay"
+            },
+            "description": "Delay in seconds before capturing"
+          },
+          {
+            "name": "scale",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 3,
+              "minimum": 1,
+              "description": "Device pixel ratio — 2.0 = retina quality",
+              "default": 2,
+              "title": "Scale"
+            },
+            "description": "Device pixel ratio — 2.0 = retina quality"
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(png|jpeg)$",
+              "description": "Image format: png or jpeg",
+              "default": "png",
+              "title": "Format"
+            },
+            "description": "Image format: png or jpeg"
+          },
+          {
+            "name": "quality",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "JPEG quality 1-100 (ignored for PNG)",
+              "default": 90,
+              "title": "Quality"
+            },
+            "description": "JPEG quality 1-100 (ignored for PNG)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Element screenshot",
+            "content": {
+              "image/png": {},
+              "image/jpeg": {}
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/scrollvideo": {
+      "get": {
+        "tags": [
+          "Scroll Video"
+        ],
+        "summary": "Record scrolling video of a webpage",
+        "description": "Records a video of a webpage scrolling from top to bottom and returns it as an MP4 file. Customize the viewport size, scroll speed, duration, and delay for JS-heavy pages.",
+        "operationId": "get_scroll_video_v1_scrollvideo_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "description": "URL of the page to record",
+              "title": "Url"
+            },
+            "description": "URL of the page to record"
+          },
+          {
+            "name": "width",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1920,
+              "minimum": 320,
+              "description": "Viewport width in pixels",
+              "default": 1280,
+              "title": "Width"
+            },
+            "description": "Viewport width in pixels"
+          },
+          {
+            "name": "height",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1080,
+              "minimum": 240,
+              "description": "Viewport height in pixels",
+              "default": 720,
+              "title": "Height"
+            },
+            "description": "Viewport height in pixels"
+          },
+          {
+            "name": "duration",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 30,
+              "minimum": 1,
+              "description": "Maximum recording duration in seconds",
+              "default": 5,
+              "title": "Duration"
+            },
+            "description": "Maximum recording duration in seconds"
+          },
+          {
+            "name": "delay",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10,
+              "minimum": 0,
+              "description": "Delay in seconds before scrolling starts",
+              "default": 0,
+              "title": "Delay"
+            },
+            "description": "Delay in seconds before scrolling starts"
+          },
+          {
+            "name": "scroll_speed",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(slow|medium|fast)$",
+              "description": "Scroll speed: slow, medium, fast",
+              "default": "medium",
+              "title": "Scroll Speed"
+            },
+            "description": "Scroll speed: slow, medium, fast"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Scrolling video as MP4",
+            "content": {
+              "video/mp4": {}
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/telegram/channel": {
+      "get": {
+        "tags": [
+          "Telegram"
+        ],
+        "summary": "Get channel info",
+        "description": "Returns public Telegram channel details including subscriber count, description, and media stats. Only works for public channels.",
+        "operationId": "get_channel_v1_telegram_channel_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "channel",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50,
+              "pattern": "^[A-Za-z0-9_]{1,50}$",
+              "description": "Telegram channel username without @",
+              "title": "Channel"
+            },
+            "description": "Telegram channel username without @"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/telegram/channel/posts": {
+      "get": {
+        "tags": [
+          "Telegram"
+        ],
+        "summary": "Get channel posts",
+        "description": "Returns recent public posts from a Telegram channel including text, view counts, and media URLs. Only works for public channels.",
+        "operationId": "get_posts_v1_telegram_channel_posts_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "channel",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50,
+              "pattern": "^[A-Za-z0-9_]{1,50}$",
+              "description": "Telegram channel username without @",
+              "title": "Channel"
+            },
+            "description": "Telegram channel username without @"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pinterest/search": {
+      "get": {
+        "tags": [
+          "Pinterest"
+        ],
+        "summary": "Search Pinterest",
+        "description": "Returns pins matching a search query including image URLs, descriptions, pinner info, and board details.",
+        "operationId": "get_search_v1_pinterest_search_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Search query",
+              "title": "Query"
+            },
+            "description": "Search query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/apple-music/artist": {
+      "get": {
+        "tags": [
+          "Apple Music"
+        ],
+        "summary": "Get artist",
+        "description": "Returns Apple Music artist data including top songs and albums. Pass either id or url.",
+        "operationId": "get_artist_v1_apple_music_artist_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Apple Music artist ID",
+              "title": "Id"
+            },
+            "description": "Apple Music artist ID"
+          },
+          {
+            "name": "url",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 500
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Apple Music artist URL",
+              "title": "Url"
+            },
+            "description": "Apple Music artist URL"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/apple-music/track": {
+      "get": {
+        "tags": [
+          "Apple Music"
+        ],
+        "summary": "Get track",
+        "description": "Returns Apple Music track details including duration, album, and explicit flag. Pass either id or url.",
+        "operationId": "get_track_v1_apple_music_track_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Apple Music song ID",
+              "title": "Id"
+            },
+            "description": "Apple Music song ID"
+          },
+          {
+            "name": "url",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 500
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Apple Music song or album track URL",
+              "title": "Url"
+            },
+            "description": "Apple Music song or album track URL"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/apple-music/album": {
+      "get": {
+        "tags": [
+          "Apple Music"
+        ],
+        "summary": "Get album",
+        "description": "Returns Apple Music album details including full track listing. Pass either id or url.",
+        "operationId": "get_album_v1_apple_music_album_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Apple Music album ID",
+              "title": "Id"
+            },
+            "description": "Apple Music album ID"
+          },
+          {
+            "name": "url",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 500
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Apple Music album URL",
+              "title": "Url"
+            },
+            "description": "Apple Music album URL"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/apple-music/search": {
+      "get": {
+        "tags": [
+          "Apple Music"
+        ],
+        "summary": "Search Apple Music",
+        "description": "Search Apple Music for songs, albums, artists, or playlists.",
+        "operationId": "get_search_v1_apple_music_search_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Search query",
+              "title": "Query"
+            },
+            "description": "Search query"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Result type: all, song, album, artist, playlist, station, music_video, radio_episode",
+              "default": "all",
+              "title": "Type"
+            },
+            "description": "Result type: all, song, album, artist, playlist, station, music_video, radio_episode"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/crypto/price": {
+      "get": {
+        "tags": [
+          "Crypto"
+        ],
+        "summary": "Get coin price",
+        "description": "Returns current price, market cap, 24h volume, and 24h change for one or more coins. Pass multiple coin IDs comma-separated (e.g. `bitcoin,ethereum`). Use any supported vs_currency (default: usd).",
+        "operationId": "get_price_v1_crypto_price_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ids",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "description": "Coin ID(s), comma-separated e.g. bitcoin,ethereum",
+              "title": "Ids"
+            },
+            "description": "Coin ID(s), comma-separated e.g. bitcoin,ethereum"
+          },
+          {
+            "name": "vs_currencies",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "description": "Target currency(s), comma-separated e.g. usd,eur",
+              "default": "usd",
+              "title": "Vs Currencies"
+            },
+            "description": "Target currency(s), comma-separated e.g. usd,eur"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/crypto/markets": {
+      "get": {
+        "tags": [
+          "Crypto"
+        ],
+        "summary": "Get coin markets",
+        "description": "Returns a paginated list of coins with full market data sorted by market cap. Optionally filter by category.",
+        "operationId": "get_markets_v1_crypto_markets_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "vs_currency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 10,
+              "description": "Target currency e.g. usd, eur, btc",
+              "default": "usd",
+              "title": "Vs Currency"
+            },
+            "description": "Target currency e.g. usd, eur, btc"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 250,
+              "minimum": 1,
+              "description": "Results per page",
+              "default": 50,
+              "title": "Per Page"
+            },
+            "description": "Results per page"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Page number",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "Page number"
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(market_cap_desc|market_cap_asc|volume_desc|volume_asc|id_asc|id_desc)$",
+              "description": "Sort order",
+              "default": "market_cap_desc",
+              "title": "Order"
+            },
+            "description": "Sort order"
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "description": "Filter by category e.g. decentralized-finance-defi",
+              "title": "Category"
+            },
+            "description": "Filter by category e.g. decentralized-finance-defi"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/crypto/coin/{coin_id}": {
+      "get": {
+        "tags": [
+          "Crypto"
+        ],
+        "summary": "Get coin details",
+        "description": "Returns full metadata and market data for a coin including ATH, ATL, price changes across multiple timeframes, supply info, and social links.",
+        "operationId": "get_coin_v1_crypto_coin__coin_id__get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "coin_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Coin Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/crypto/coin/{coin_id}/history": {
+      "get": {
+        "tags": [
+          "Crypto"
+        ],
+        "summary": "Get coin historical data",
+        "description": "Returns historical price, market cap, and volume for a coin at a specific date (format: DD-MM-YYYY).",
+        "operationId": "get_coin_history_v1_crypto_coin__coin_id__history_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "coin_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Coin Id"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{2}-\\d{2}-\\d{4}$",
+              "description": "Date in DD-MM-YYYY format e.g. 01-01-2023",
+              "title": "Date"
+            },
+            "description": "Date in DD-MM-YYYY format e.g. 01-01-2023"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/crypto/coin/{coin_id}/chart": {
+      "get": {
+        "tags": [
+          "Crypto"
+        ],
+        "summary": "Get market chart",
+        "description": "Returns historical price, volume, and market cap chart data for a coin. Days can be 1, 7, 14, 30, 90, 180, 365, or max.",
+        "operationId": "get_market_chart_v1_crypto_coin__coin_id__chart_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "coin_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Coin Id"
+            }
+          },
+          {
+            "name": "vs_currency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 10,
+              "description": "Target currency",
+              "default": "usd",
+              "title": "Vs Currency"
+            },
+            "description": "Target currency"
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(1|7|14|30|90|180|365|max)$",
+              "description": "Number of days: 1, 7, 14, 30, 90, 180, 365, max",
+              "default": "7",
+              "title": "Days"
+            },
+            "description": "Number of days: 1, 7, 14, 30, 90, 180, 365, max"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/crypto/trending": {
+      "get": {
+        "tags": [
+          "Crypto"
+        ],
+        "summary": "Get trending coins",
+        "description": "Returns the top trending coins on CoinGecko in the last 24 hours based on search volume.",
+        "operationId": "get_trending_v1_crypto_trending_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/v1/crypto/global": {
+      "get": {
+        "tags": [
+          "Crypto"
+        ],
+        "summary": "Get global crypto data",
+        "description": "Returns global crypto market stats including total market cap, 24h volume, BTC dominance, ETH dominance, and active cryptocurrencies.",
+        "operationId": "get_global_v1_crypto_global_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/v1/crypto/exchange-rates": {
+      "get": {
+        "tags": [
+          "Crypto"
+        ],
+        "summary": "Get BTC exchange rates",
+        "description": "Returns BTC exchange rates against fiat currencies and other cryptocurrencies.",
+        "operationId": "get_exchange_rates_v1_crypto_exchange_rates_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/v1/crypto/search": {
+      "get": {
+        "tags": [
+          "Crypto"
+        ],
+        "summary": "Search coins",
+        "description": "Search for coins by name or symbol. Returns top 20 matching results with market cap rank.",
+        "operationId": "search_coins_v1_crypto_search_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "Search query e.g. bitcoin or btc",
+              "title": "Query"
+            },
+            "description": "Search query e.g. bitcoin or btc"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/minecraft/profile": {
+      "get": {
+        "tags": [
+          "Minecraft"
+        ],
+        "summary": "Get player profile",
+        "description": "Returns a Minecraft Java Edition player profile including UUID, skin URL, skin model (classic/slim), cape URL, and 3D render URLs.",
+        "operationId": "get_profile_v1_minecraft_profile_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16,
+              "description": "Minecraft Java Edition username",
+              "title": "Username"
+            },
+            "description": "Minecraft Java Edition username"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/minecraft/uuid": {
+      "get": {
+        "tags": [
+          "Minecraft"
+        ],
+        "summary": "Get player UUID",
+        "description": "Returns the UUID for a Minecraft Java Edition username.",
+        "operationId": "get_uuid_v1_minecraft_uuid_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16,
+              "description": "Minecraft Java Edition username",
+              "title": "Username"
+            },
+            "description": "Minecraft Java Edition username"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/fortnite/stats": {
+      "get": {
+        "tags": [
+          "Fortnite"
+        ],
+        "summary": "Get player stats",
+        "description": "Returns Battle Royale stats for a player including overall and per-mode (solo/duo/squad) kills, wins, KD, and win rate.",
+        "operationId": "get_stats_v1_fortnite_stats_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "Epic Games display name",
+              "title": "Name"
+            },
+            "description": "Epic Games display name"
+          },
+          {
+            "name": "account_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(epic|psn|xbl)$",
+              "description": "Account type: epic, psn, or xbl",
+              "default": "epic",
+              "title": "Account Type"
+            },
+            "description": "Account type: epic, psn, or xbl"
+          },
+          {
+            "name": "time_window",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(season|lifetime)$",
+              "description": "Time window: season or lifetime",
+              "default": "lifetime",
+              "title": "Time Window"
+            },
+            "description": "Time window: season or lifetime"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/fortnite/shop": {
+      "get": {
+        "tags": [
+          "Fortnite"
+        ],
+        "summary": "Get item shop",
+        "description": "Returns the current Fortnite item shop including featured and daily sections with prices and cosmetic details.",
+        "operationId": "get_shop_v1_fortnite_shop_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/v1/fortnite/news": {
+      "get": {
+        "tags": [
+          "Fortnite"
+        ],
+        "summary": "Get news",
+        "description": "Returns current in-game news for a given mode. Defaults to Battle Royale.",
+        "operationId": "get_news_v1_fortnite_news_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(br|stw|creative)$",
+              "description": "Game mode: br, stw, or creative",
+              "default": "br",
+              "title": "Mode"
+            },
+            "description": "Game mode: br, stw, or creative"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/fortnite/cosmetics/new": {
+      "get": {
+        "tags": [
+          "Fortnite"
+        ],
+        "summary": "Get new cosmetics",
+        "description": "Returns the latest cosmetics added to Fortnite in the most recent game update.",
+        "operationId": "get_new_cosmetics_v1_fortnite_cosmetics_new_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/v1/fortnite/cosmetics/search": {
+      "get": {
+        "tags": [
+          "Fortnite"
+        ],
+        "summary": "Search cosmetics",
+        "description": "Search for Battle Royale cosmetics by name. Returns all matching results with rarity, type, set, and image.",
+        "operationId": "search_cosmetics_v1_fortnite_cosmetics_search_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "Cosmetic name to search for",
+              "title": "Name"
+            },
+            "description": "Cosmetic name to search for"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/fortnite/cosmetics/{cosmetic_id}": {
+      "get": {
+        "tags": [
+          "Fortnite"
+        ],
+        "summary": "Get cosmetic by ID",
+        "description": "Returns detailed info for a specific Battle Royale cosmetic by its ID.",
+        "operationId": "get_cosmetic_v1_fortnite_cosmetics__cosmetic_id__get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "cosmetic_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Cosmetic Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/valorant/account": {
+      "get": {
+        "tags": [
+          "Valorant"
+        ],
+        "summary": "Get account",
+        "description": "Returns a Valorant account profile including PUUID, region, account level, card, and title. Identified by Riot ID name and tag.",
+        "operationId": "get_account_v1_valorant_account_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50,
+              "description": "Riot ID name",
+              "title": "Name"
+            },
+            "description": "Riot ID name"
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10,
+              "description": "Riot ID tag (without #)",
+              "title": "Tag"
+            },
+            "description": "Riot ID tag (without #)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/valorant/mmr": {
+      "get": {
+        "tags": [
+          "Valorant"
+        ],
+        "summary": "Get MMR",
+        "description": "Returns a player's current rank, RR, ELO, peak rank, and full seasonal history.",
+        "operationId": "get_mmr_v1_valorant_mmr_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50,
+              "description": "Riot ID name",
+              "title": "Name"
+            },
+            "description": "Riot ID name"
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10,
+              "description": "Riot ID tag (without #)",
+              "title": "Tag"
+            },
+            "description": "Riot ID tag (without #)"
+          },
+          {
+            "name": "affinity",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^(na|eu|ap|kr|br|latam)$",
+              "description": "Region: na, eu, ap, kr, br, latam",
+              "title": "Affinity"
+            },
+            "description": "Region: na, eu, ap, kr, br, latam"
+          },
+          {
+            "name": "platform",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(pc|console)$",
+              "description": "Platform: pc or console",
+              "default": "pc",
+              "title": "Platform"
+            },
+            "description": "Platform: pc or console"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/valorant/mmr/history": {
+      "get": {
+        "tags": [
+          "Valorant"
+        ],
+        "summary": "Get MMR history",
+        "description": "Returns a player's ranked match-by-match RR history including rank, RR change, ELO, and map per match.",
+        "operationId": "get_mmr_history_v1_valorant_mmr_history_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50,
+              "description": "Riot ID name",
+              "title": "Name"
+            },
+            "description": "Riot ID name"
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10,
+              "description": "Riot ID tag (without #)",
+              "title": "Tag"
+            },
+            "description": "Riot ID tag (without #)"
+          },
+          {
+            "name": "affinity",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^(na|eu|ap|kr|br|latam)$",
+              "description": "Region: na, eu, ap, kr, br, latam",
+              "title": "Affinity"
+            },
+            "description": "Region: na, eu, ap, kr, br, latam"
+          },
+          {
+            "name": "platform",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(pc|console)$",
+              "description": "Platform: pc or console",
+              "default": "pc",
+              "title": "Platform"
+            },
+            "description": "Platform: pc or console"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/valorant/matches": {
+      "get": {
+        "tags": [
+          "Valorant"
+        ],
+        "summary": "Get matches",
+        "description": "Returns recent match history for a player including full stats, agents, ranks, and team results per match.",
+        "operationId": "get_matches_v1_valorant_matches_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50,
+              "description": "Riot ID name",
+              "title": "Name"
+            },
+            "description": "Riot ID name"
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10,
+              "description": "Riot ID tag (without #)",
+              "title": "Tag"
+            },
+            "description": "Riot ID tag (without #)"
+          },
+          {
+            "name": "affinity",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^(na|eu|ap|kr|br|latam)$",
+              "description": "Region: na, eu, ap, kr, br, latam",
+              "title": "Affinity"
+            },
+            "description": "Region: na, eu, ap, kr, br, latam"
+          },
+          {
+            "name": "platform",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(pc|console)$",
+              "description": "Platform: pc or console",
+              "default": "pc",
+              "title": "Platform"
+            },
+            "description": "Platform: pc or console"
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 50,
+              "description": "Game mode filter e.g. competitive, unrated, deathmatch",
+              "title": "Mode"
+            },
+            "description": "Game mode filter e.g. competitive, unrated, deathmatch"
+          },
+          {
+            "name": "map",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 50,
+              "description": "Map filter e.g. Ascent, Bind, Haven",
+              "title": "Map"
+            },
+            "description": "Map filter e.g. Ascent, Bind, Haven"
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 20,
+              "minimum": 1,
+              "description": "Number of matches to return",
+              "default": 5,
+              "title": "Size"
+            },
+            "description": "Number of matches to return"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/channel": {
+      "get": {
+        "tags": [
+          "YouTube"
+        ],
+        "summary": "Get channel profile",
+        "description": "Returns public YouTube channel data including subscriber count, total views, video count, and banner. Accepts a channel handle (e.g. @MrBeast) or channel ID.",
+        "operationId": "get_channel_v1_youtube_channel_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "handle",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "Channel handle (e.g. @MrBeast) or channel ID",
+              "title": "Handle"
+            },
+            "description": "Channel handle (e.g. @MrBeast) or channel ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/channel/videos": {
+      "get": {
+        "tags": [
+          "YouTube"
+        ],
+        "summary": "Get channel videos",
+        "description": "Returns the most recent videos from a YouTube channel with view counts, likes, duration, and thumbnails. Accepts a channel handle or channel ID.",
+        "operationId": "get_channel_videos_v1_youtube_channel_videos_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "handle",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "Channel handle (e.g. @MrBeast) or channel ID",
+              "title": "Handle"
+            },
+            "description": "Channel handle (e.g. @MrBeast) or channel ID"
+          },
+          {
+            "name": "max_results",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "description": "Number of videos to return (max 50)",
+              "default": 25,
+              "title": "Max Results"
+            },
+            "description": "Number of videos to return (max 50)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/video": {
+      "get": {
+        "tags": [
+          "YouTube"
+        ],
+        "summary": "Get video details",
+        "description": "Returns detailed data for a YouTube video including views, likes, comment count, duration, tags, and embeddability. Accepts a video URL or video ID.",
+        "operationId": "get_video_v1_youtube_video_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "description": "YouTube video URL or video ID",
+              "title": "Url"
+            },
+            "description": "YouTube video URL or video ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/video/comments": {
+      "get": {
+        "tags": [
+          "YouTube"
+        ],
+        "summary": "Get video comments",
+        "description": "Returns top-level comments from a YouTube video sorted by relevance. Accepts a video URL or video ID.",
+        "operationId": "get_video_comments_v1_youtube_video_comments_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "description": "YouTube video URL or video ID",
+              "title": "Url"
+            },
+            "description": "YouTube video URL or video ID"
+          },
+          {
+            "name": "max_results",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Number of comments to return (max 100)",
+              "default": 20,
+              "title": "Max Results"
+            },
+            "description": "Number of comments to return (max 100)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/search": {
+      "get": {
+        "tags": [
+          "YouTube"
+        ],
+        "summary": "Search YouTube",
+        "description": "Search YouTube for videos, channels, or playlists. Returns titles, descriptions, thumbnails, and direct URLs.",
+        "operationId": "get_search_v1_youtube_search_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Search query",
+              "title": "Query"
+            },
+            "description": "Search query"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(video|channel|playlist)$",
+              "description": "Result type: video, channel, playlist",
+              "default": "video",
+              "title": "Type"
+            },
+            "description": "Result type: video, channel, playlist"
+          },
+          {
+            "name": "max_results",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "description": "Number of results to return (max 50)",
+              "default": 20,
+              "title": "Max Results"
+            },
+            "description": "Number of results to return (max 50)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/playlist": {
+      "get": {
+        "tags": [
+          "YouTube"
+        ],
+        "summary": "Get playlist",
+        "description": "Returns playlist details and all video items including titles, thumbnails, and video URLs.",
+        "operationId": "get_playlist_v1_youtube_playlist_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "playlist_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "YouTube playlist ID",
+              "title": "Playlist Id"
+            },
+            "description": "YouTube playlist ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/download": {
+      "get": {
+        "tags": [
+          "Download"
+        ],
+        "summary": "Download media",
+        "description": "Download video or audio from TikTok, Instagram, or Reddit. Returns platform-specific metadata alongside direct video and audio URLs.",
+        "operationId": "get_download_v1_download_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 500,
+              "description": "URL of the TikTok, Instagram, or Reddit post to download",
+              "title": "Url"
+            },
+            "description": "URL of the TikTok, Instagram, or Reddit post to download"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "APIResponse_dict_": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success"
+        ],
+        "title": "APIResponse[dict]"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "APIKeyHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key"
+      }
+    }
+  }
+}

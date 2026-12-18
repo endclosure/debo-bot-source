@@ -1,0 +1,15 @@
+{
+    "token": "token here",
+    "clientId": "client id (application id)",
+    "BotActivitySettings": {
+        "Enabled": true,
+        "Type": "Playing"
+    },
+    "defaultPrefix": ";",
+    "embedColor": "#fdbbf5",
+    "supportServer": "https://discord.gg/debobot",
+    
+    "supabase_url": "",
+    "supabase_key": "",
+    "nerveApiKey": "get here: https://discord.gg/VBxDb98hdp"
+}

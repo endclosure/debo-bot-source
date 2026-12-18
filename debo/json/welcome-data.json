@@ -1,0 +1,18 @@
+{
+  "1569433113971392522": {
+    "welcome": {
+      "enabled": true,
+      "channelId": null,
+      "text": "Welcome {user} \n-# you are our {membercount} server memember",
+      "title": null,
+      "buttons": []
+    },
+    "goodbye": {
+      "enabled": false,
+      "channelId": null,
+      "text": null,
+      "title": null,
+      "buttons": []
+    }
+  }
+}

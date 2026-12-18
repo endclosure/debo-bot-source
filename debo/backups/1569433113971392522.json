@@ -1,0 +1,523 @@
+{
+    "guildId": "1569433113971392522",
+    "name": "Debo",
+    "icon": "https://cdn.discordapp.com/icons/1569433113971392522/30621a159ea06c39012aabc3b58361a6.png?size=1024",
+    "timestamp": 1795226901775,
+    "roles": [
+        {
+            "id": "1573082246708203690",
+            "name": "*",
+            "color": "#000000",
+            "hoist": false,
+            "permissions": "8",
+            "position": 5,
+            "mentionable": false
+        },
+        {
+            "id": "1573517271475683408",
+            "name": "Debo",
+            "color": "#000000",
+            "hoist": true,
+            "permissions": "8",
+            "position": 4,
+            "mentionable": false
+        },
+        {
+            "id": "1569494403415023716",
+            "name": "Founder",
+            "color": "#020101",
+            "hoist": true,
+            "permissions": "8",
+            "position": 3,
+            "mentionable": false
+        },
+        {
+            "id": "1573071323125522453",
+            "name": "Bot developer",
+            "color": "#009bff",
+            "hoist": true,
+            "permissions": "1721825813856207",
+            "position": 2,
+            "mentionable": false
+        },
+        {
+            "id": "1569494493395423302",
+            "name": "Community",
+            "color": "#e91e63",
+            "hoist": true,
+            "permissions": "1024",
+            "position": 1,
+            "mentionable": false
+        }
+    ],
+    "channels": [
+        {
+            "id": "1569433113971392523",
+            "name": "01",
+            "type": 4,
+            "parentId": null,
+            "position": 0,
+            "topic": null,
+            "nsfw": false,
+            "rateLimitPerUser": 0,
+            "bitrate": null,
+            "userLimit": null,
+            "permissionOverwrites": [
+                {
+                    "id": "1569433113971392522",
+                    "type": 0,
+                    "allow": "0",
+                    "deny": "1024"
+                },
+                {
+                    "id": "1569494493395423302",
+                    "type": 0,
+                    "allow": "1049600",
+                    "deny": "377957124096"
+                }
+            ]
+        },
+        {
+            "id": "1569783089985495153",
+            "name": "rules",
+            "type": 0,
+            "parentId": null,
+            "position": 0,
+            "topic": null,
+            "nsfw": false,
+            "rateLimitPerUser": 0,
+            "bitrate": null,
+            "userLimit": null,
+            "permissionOverwrites": [
+                {
+                    "id": "1569433113971392522",
+                    "type": 0,
+                    "allow": "0",
+                    "deny": "2048"
+                }
+            ]
+        },
+        {
+            "id": "1569783089985495156",
+            "name": "moderator-only",
+            "type": 0,
+            "parentId": null,
+            "position": 1,
+            "topic": null,
+            "nsfw": false,
+            "rateLimitPerUser": 0,
+            "bitrate": null,
+            "userLimit": null,
+            "permissionOverwrites": [
+                {
+                    "id": "1569433113971392522",
+                    "type": 0,
+                    "allow": "0",
+                    "deny": "1024"
+                }
+            ]
+        },
+        {
+            "id": "1573341105318137916",
+            "name": "info",
+            "type": 5,
+            "parentId": "1569433113971392523",
+            "position": 2,
+            "topic": null,
+            "nsfw": false,
+            "rateLimitPerUser": 0,
+            "bitrate": null,
+            "userLimit": null,
+            "permissionOverwrites": [
+                {
+                    "id": "1569433113971392522",
+                    "type": 0,
+                    "allow": "0",
+                    "deny": "2048"
+                }
+            ]
+        },
+        {
+            "id": "1573076972702273676",
+            "name": "psa",
+            "type": 5,
+            "parentId": "1569433113971392523",
+            "position": 3,
+            "topic": null,
+            "nsfw": false,
+            "rateLimitPerUser": 0,
+            "bitrate": null,
+            "userLimit": null,
+            "permissionOverwrites": [
+                {
+                    "id": "1569433113971392522",
+                    "type": 0,
+                    "allow": "0",
+                    "deny": "1024"
+                },
+                {
+                    "id": "1569494493395423302",
+                    "type": 0,
+                    "allow": "1049600",
+                    "deny": "377957124096"
+                }
+            ]
+        },
+        {
+            "id": "1573077468779257916",
+            "name": "02",
+            "type": 4,
+            "parentId": null,
+            "position": 3,
+            "topic": null,
+            "nsfw": false,
+            "rateLimitPerUser": 0,
+            "bitrate": null,
+            "userLimit": null,
+            "permissionOverwrites": []
+        },
+        {
+            "id": "1573077133792645220",
+            "name": "updates",
+            "type": 5,
+            "parentId": "1569433113971392523",
+            "position": 4,
+            "topic": null,
+            "nsfw": false,
+            "rateLimitPerUser": 0,
+            "bitrate": null,
+            "userLimit": null,
+            "permissionOverwrites": [
+                {
+                    "id": "1569433113971392522",
+                    "type": 0,
+                    "allow": "0",
+                    "deny": "1024"
+                },
+                {
+                    "id": "1569494493395423302",
+                    "type": 0,
+                    "allow": "1049600",
+                    "deny": "377957124096"
+                }
+            ]
+        },
+        {
+            "id": "1573077608206434315",
+            "name": "support",
+            "type": 4,
+            "parentId": null,
+            "position": 4,
+            "topic": null,
+            "nsfw": false,
+            "rateLimitPerUser": 0,
+            "bitrate": null,
+            "userLimit": null,
+            "permissionOverwrites": [
+                {
+                    "id": "1569433113971392522",
+                    "type": 0,
+                    "allow": "0",
+                    "deny": "1049600"
+                },
+                {
+                    "id": "1569494493395423302",
+                    "type": 0,
+                    "allow": "1049600",
+                    "deny": "0"
+                },
+                {
+                    "id": "1487652288020353024",
+                    "type": 1,
+                    "allow": "1049600",
+                    "deny": "0"
+                }
+            ]
+        },
+        {
+            "id": "1573077143490011219",
+            "name": "status",
+            "type": 5,
+            "parentId": "1569433113971392523",
+            "position": 5,
+            "topic": null,
+            "nsfw": false,
+            "rateLimitPerUser": 0,
+            "bitrate": null,
+            "userLimit": null,
+            "permissionOverwrites": [
+                {
+                    "id": "1569433113971392522",
+                    "type": 0,
+                    "allow": "0",
+                    "deny": "1024"
+                },
+                {
+                    "id": "1569494493395423302",
+                    "type": 0,
+                    "allow": "1049600",
+                    "deny": "377957124096"
+                }
+            ]
+        },
+        {
+            "id": "1573079139580256308",
+            "name": "dev",
+            "type": 4,
+            "parentId": null,
+            "position": 5,
+            "topic": null,
+            "nsfw": false,
+            "rateLimitPerUser": 0,
+            "bitrate": null,
+            "userLimit": null,
+            "permissionOverwrites": [
+                {
+                    "id": "1569433113971392522",
+                    "type": 0,
+                    "allow": "0",
+                    "deny": "1049600"
+                },
+                {
+                    "id": "1573071323125522453",
+                    "type": 0,
+                    "allow": "1049600",
+                    "deny": "0"
+                }
+            ]
+        },
+        {
+            "id": "1573272221424816168",
+            "name": "website-logs",
+            "type": 5,
+            "parentId": "1569433113971392523",
+            "position": 6,
+            "topic": null,
+            "nsfw": false,
+            "rateLimitPerUser": 0,
+            "bitrate": null,
+            "userLimit": null,
+            "permissionOverwrites": [
+                {
+                    "id": "1569433113971392522",
+                    "type": 0,
+                    "allow": "0",
+                    "deny": "2048"
+                }
+            ]
+        },
+        {
+            "id": "1573085388237701320",
+            "name": "donations",
+            "type": 0,
+            "parentId": "1569433113971392523",
+            "position": 7,
+            "topic": null,
+            "nsfw": false,
+            "rateLimitPerUser": 0,
+            "bitrate": null,
+            "userLimit": null,
+            "permissionOverwrites": [
+                {
+                    "id": "1569433113971392522",
+                    "type": 0,
+                    "allow": "0",
+                    "deny": "1024"
+                },
+                {
+                    "id": "1569494493395423302",
+                    "type": 0,
+                    "allow": "1049600",
+                    "deny": "377957124096"
+                }
+            ]
+        },
+        {
+            "id": "1573077478040150116",
+            "name": "chat",
+            "type": 0,
+            "parentId": "1573077468779257916",
+            "position": 8,
+            "topic": null,
+            "nsfw": false,
+            "rateLimitPerUser": 0,
+            "bitrate": null,
+            "userLimit": null,
+            "permissionOverwrites": []
+        },
+        {
+            "id": "1573077497711562862",
+            "name": "cmds",
+            "type": 0,
+            "parentId": "1573077468779257916",
+            "position": 9,
+            "topic": null,
+            "nsfw": false,
+            "rateLimitPerUser": 0,
+            "bitrate": null,
+            "userLimit": null,
+            "permissionOverwrites": []
+        },
+        {
+            "id": "1573077657388851340",
+            "name": "help",
+            "type": 15,
+            "parentId": "1573077608206434315",
+            "position": 10,
+            "topic": "# Using Tags for Your Posts\nWhen creating a post, please make sure to select the appropriate tag so our team and community can better understand and respond to your request. Here\u2019s what each tag means:\n\n- \u2049\ufe0f question \u2013 just a question\n- \ud83d\udee0\ufe0f needs help - needs help with embed or something else\n\nAdding the right tag makes it easier for everyone to stay organized and ensures you get the best possible support.\n\nWhile posting, please remember to:\n- Stay respectful and courteous to others.\n- Follow both Discord\u2019s Terms of Service and Greed\u2019s Terms of Service.\n- Avoid unnecessary drama or disrespectful behavior, we want this to remain a safe and welcoming space for everyone.",
+            "nsfw": false,
+            "rateLimitPerUser": 0,
+            "bitrate": null,
+            "userLimit": null,
+            "permissionOverwrites": [
+                {
+                    "id": "1569433113971392522",
+                    "type": 0,
+                    "allow": "0",
+                    "deny": "1051648"
+                },
+                {
+                    "id": "1569494493395423302",
+                    "type": 0,
+                    "allow": "1051648",
+                    "deny": "0"
+                },
+                {
+                    "id": "1487652288020353024",
+                    "type": 1,
+                    "allow": "1049600",
+                    "deny": "0"
+                }
+            ]
+        },
+        {
+            "id": "1573077678377009312",
+            "name": "bugs",
+            "type": 15,
+            "parentId": "1573077608206434315",
+            "position": 11,
+            "topic": "# Using Tags for Your Posts\nWhen creating a post, please make sure to select the appropriate tag so our team and community can better understand and respond to your request. Here\u2019s what each tag means:\n\n- \u2049\ufe0f Urgent (high risk bug)  \u2013 a bug is at high risk and should be fixed immediately \n- \ud83d\udee0\ufe0f medium/low bug \u2013 the bug doesnt break the entire bot \n\nAdding the right tag makes it easier for everyone to stay organized and ensures you get the best possible support.\n\nWhile posting, please remember to:\n- Stay respectful and courteous to others.\n- Follow both Discord\u2019s Terms of Service and Greed\u2019s Terms of Service.\n- Avoid unnecessary drama or disrespectful behavior, we want this to remain a safe and welcoming space for everyone.",
+            "nsfw": false,
+            "rateLimitPerUser": 0,
+            "bitrate": null,
+            "userLimit": null,
+            "permissionOverwrites": [
+                {
+                    "id": "1569433113971392522",
+                    "type": 0,
+                    "allow": "0",
+                    "deny": "1051648"
+                },
+                {
+                    "id": "1569494493395423302",
+                    "type": 0,
+                    "allow": "1051648",
+                    "deny": "0"
+                },
+                {
+                    "id": "1487652288020353024",
+                    "type": 1,
+                    "allow": "1049600",
+                    "deny": "0"
+                }
+            ]
+        },
+        {
+            "id": "1573077703509282947",
+            "name": "suggestions",
+            "type": 15,
+            "parentId": "1573077608206434315",
+            "position": 12,
+            "topic": null,
+            "nsfw": false,
+            "rateLimitPerUser": 0,
+            "bitrate": null,
+            "userLimit": null,
+            "permissionOverwrites": [
+                {
+                    "id": "1569433113971392522",
+                    "type": 0,
+                    "allow": "0",
+                    "deny": "1051648"
+                },
+                {
+                    "id": "1569494493395423302",
+                    "type": 0,
+                    "allow": "1051648",
+                    "deny": "0"
+                },
+                {
+                    "id": "1487652288020353024",
+                    "type": 1,
+                    "allow": "1049600",
+                    "deny": "0"
+                }
+            ]
+        },
+        {
+            "id": "1573100633009946817",
+            "name": "testing",
+            "type": 0,
+            "parentId": "1573079139580256308",
+            "position": 13,
+            "topic": null,
+            "nsfw": false,
+            "rateLimitPerUser": 0,
+            "bitrate": null,
+            "userLimit": null,
+            "permissionOverwrites": [
+                {
+                    "id": "1569433113971392522",
+                    "type": 0,
+                    "allow": "0",
+                    "deny": "0"
+                },
+                {
+                    "id": "1573071323125522453",
+                    "type": 0,
+                    "allow": "1049600",
+                    "deny": "0"
+                },
+                {
+                    "id": "1569494493395423302",
+                    "type": 0,
+                    "allow": "0",
+                    "deny": "0"
+                }
+            ]
+        },
+        {
+            "id": "1573257182311350282",
+            "name": "logs",
+            "type": 0,
+            "parentId": "1573079139580256308",
+            "position": 14,
+            "topic": null,
+            "nsfw": false,
+            "rateLimitPerUser": 0,
+            "bitrate": null,
+            "userLimit": null,
+            "permissionOverwrites": [
+                {
+                    "id": "1569433113971392522",
+                    "type": 0,
+                    "allow": "0",
+                    "deny": "1049600"
+                },
+                {
+                    "id": "1573071323125522453",
+                    "type": 0,
+                    "allow": "1049600",
+                    "deny": "0"
+                }
+            ]
+        }
+    ],
+    "emojis": [
+        {
+            "name": "greenstarting",
+            "url": "https://cdn.discordapp.com/emojis/1573092335506559086.png"
+        }
+    ],
+    "stickers": []
+}
